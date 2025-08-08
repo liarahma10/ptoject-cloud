@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak - Lia Rahma</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Beranda</a>
+    <a href="/portofolio">Portofolio</a>
+    <a href="/kontak">Kontak</a>
+    <a href="/admin">Admin</a>
+  </nav>
+
+  <!-- ✨ Section dengan animasi & foto profil -->
+  <section class="animate-slide" data-animate>
+    <img src="/static/img/profil.jpg" alt="Foto Profil" class="profil-img" />
+    <h1>Hubungi Saya</h1>
+    <p style="text-align:center; color:#555; max-width:600px; margin:auto;">
+      Jika kamu ingin bekerja sama atau hanya sekadar menyapa, silakan kirimkan pesan melalui form di bawah ini. Saya akan membalas secepat mungkin!
+    </p>
+    
+    <!-- ✅ FORM diarahkan ke endpoint /kontak -->
+    <form method="POST" action="/kontak">
+      <input type="text" name="nama" placeholder="Nama Anda" required>
+      <input type="email" name="email" placeholder="Email Aktif" required>
+      <textarea name="pesan" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+      <button type="submit">Kirim Pesan</button>
+    </form>
+  </section>
+
+  <!-- ✨ JavaScript animasi scroll -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

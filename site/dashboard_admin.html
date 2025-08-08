@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin - Pesan Masuk</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f8ff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    nav {
+      background-color: #4682B4;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+      color: #2c3e50;
+    }
+
+    .pesan-container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .pesan {
+      border-left: 4px solid #4682B4;
+      padding: 20px;
+      margin-bottom: 20px;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+
+    .pesan:hover {
+      background: #eef6ff;
+    }
+
+    .pesan h3 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      color: #34495e;
+    }
+
+    .pesan p {
+      margin: 5px 0;
+      line-height: 1.5;
+    }
+
+    .no-pesan {
+      text-align: center;
+      color: #aaa;
+      font-style: italic;
+    }
+
+    /* --- Footer --- */
+footer {
+  background: #222;
+  color: #eee;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 0.95rem;
+  margin-top: 40px;
+}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Beranda</a>
+    <a href="/portofolio">Portofolio</a>
+    <a href="/kontak">Kontak</a>
+    <a href="/admin">Admin</a>
+  </nav>
+
+  <h1>Dashboard Admin - Pesan Masuk</h1>
+
+  <div class="pesan-container">
+    {% if pesan_list %}
+      {% for pesan in pesan_list %}
+      <div class="pesan">
+        <h3>👤 {{ pesan.nama }}</h3>
+        <p><strong>Email:</strong> {{ pesan.email }}</p>
+        <p><strong>Pesan:</strong><br>{{ pesan.pesan }}</p>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="no-pesan">Belum ada pesan yang masuk.</p>
+    {% endif %}
+  </div>
+
+  <footer>
+    &copy; 2025 Lia Rahma Asnaini - Dashboard Admin
+  </footer>
+</body>
+</html>

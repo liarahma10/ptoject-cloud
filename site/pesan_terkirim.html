@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pesan Diterima</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <nav>
+    <a href="/">Beranda</a>
+    <a href="/portofolio">Portofolio</a>
+    <a href="/kontak">Kontak</a>
+    <a href="/admin">Admin</a>
+  </nav>
+
+  <section class="animate-slide" data-animate>
+    <h1>Pesan Berhasil Diterima</h1>
+    <div style="background:#f9f9f9; padding:20px; border-radius:10px; max-width:600px; margin:auto;">
+      <p><strong>Nama:</strong> {{ nama }}</p>
+      <p><strong>Email:</strong> {{ email }}</p>
+      <p><strong>Pesan:</strong></p>
+      <p style="white-space: pre-wrap;">{{ pesan }}</p>
+    </div>
+
+    <a href="/" style="display:inline-block; margin-top:20px;">
+      <button>Kembali ke Beranda</button>
+    </a>
+  </section>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

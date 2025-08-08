@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Beranda</a>
+    <a href="/portofolio">Portofolio</a>
+    <a href="/kontak">Kontak</a>
+    <a href="/admin">Admin</a>
+  </nav>
+
+  <section class="animate-slide" data-animate>
+    <h1>Login Admin</h1>
+
+    <!-- ✅ Ganti action "#" menjadi "/admin" -->
+    <form method="POST" action="/admin">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- JS untuk animasi scroll jika dipakai -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
